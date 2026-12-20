@@ -29,4 +29,6 @@ If the top of the report has "VERDICT" then the llm ran and gave its output. If 
 
 More on the model and testing: Check your memory usage and if you have some to spare, or want to use a larger model you just have to change out the model: ollama pull qwen3.5:4b (whichever model you want to try, 4b instead of 9b here) then in the script change MODEL = "qwen3.5:9b" to 4b or whatever model you want to try. To test them in terms of time taken, you can use : time flock /tmp/pw.lock python3 ~/pihole_watch.py. If you open another terminal and run: ollama ps you can see the split of cpu/gpu, if your model choice is going off more than just the GPU, as it is in my case. If you wish to use the spike detection as well note that it will not pick it up if its running at the time, so going with a huge model that takes 30 minutes to run will possibly miss this. My setup runs in ~2 minutes.
 
+Added the verdict to the file name for easier sorting.
 
+Adding a way to tell the llm hostnames to go with the IPs next, this will make it easier to determine a device instead of just IPs.
