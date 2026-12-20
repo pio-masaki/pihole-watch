@@ -86,7 +86,11 @@ def main():
         report = ask(summary)
     except Exception as e:
         report = f"LLM step failed: {e}"
-    path = OUT / time.strftime(("spike" if spike else "report") + "-%Y%m%d-%H%M.txt")
+     import re
+    m = re.search(r"VERDICT\W*(NORMAL|CHECK|SUSPICIOUS)", report, re.I)
+    verdict = m.group(1).upper() if m else "UNKNOWN"
+    kind = "spike" if spike else "report"
+    path = OUT / (time.strftime(f"{kind}-%Y%m%d-%H%M-") + verdict + ".txt")
     path.write_text(report + "\n\n--- raw stats ---\n" + stats + "\n")
     if not spike:
         state.write_text(json.dumps(sorted(seen | {r[5] for r in rows})))
